@@ -1,0 +1,33 @@
+<h2>Dashboard</h2> 
+<div id="dashboard"></div> 
+<button onclick="logout()">Logout</button> 
+<script> 
+
+const API = 'http://localhost:3000/api';
+
+// Get token from localStorage 
+const token = localStorage.getItem('token'); 
+// Fetch dashboard data 
+async function loadDashboard() { 
+const res = await fetch(`${API}/dashboard`, { 
+headers: { Authorization: `Bearer ${token}` } 
+    }); 
+ 
+    const data = await res.json(); 
+ 
+    document.getElementById('dashboard').innerHTML = ` 
+      <p>Username: ${data.username}</p> 
+      <p>Role: ${data.role}</p> 
+      <p>Balance: $${data.balance}</p> 
+      <p>Total Transactions: ${data.totalTransactions}</p> 
+    `; 
+  } 
+ 
+  // Logout helper function 
+  function logout() { 
+    localStorage.removeItem('token'); 
+    window.location.href = 'login.html'; 
+  } 
+ 
+  loadDashboard(); 
+</script>
