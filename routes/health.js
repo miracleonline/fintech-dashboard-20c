@@ -1,6 +1,6 @@
 // routes/health.js 
 const express = require('express'); 
 const router = express.Router(); 
-router.get('/health', (req, res) => { 
+router.get('/health', async (req, res) => { 
 res.json({ status: "OK" }); 
 }); 
