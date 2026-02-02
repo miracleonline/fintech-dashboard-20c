@@ -13,6 +13,7 @@ const transactionRoutes = require('./routes/transactionRoutes');
 const profileRoutes = require('./routes/profileRoutes'); 
 // const adminRoutes = require('./routes/admin'); 
 // const errorHandler = require('./middleware/errorHandler'); 
+const healthRoute = require('./routes/health'); 
 const cors = require('cors'); 
 
 
@@ -41,5 +42,6 @@ app.use('/api/transactions', transactionRoutes);
 // app.use('/api/admin', adminRoutes);
 app.use('/api/profile', profileRoutes); 
 app.use('/uploads', express.static('uploads')); // Serve static uploads
+app.use('/api', healthRoute);
 
 module.exports = app;
